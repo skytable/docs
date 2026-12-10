@@ -35,10 +35,6 @@ counterparts and even NoSQL engines. Here are some key differences:
   - For extremely unreliable hardware on the other hand, we're working on a new storage driver `rtsyncblock` that is expected to be released in Q1'24
 - The transactional engine powering DDL and DCL queries might often choose to demote a transaction to a virtual transaction which makes sure that the transaction is obviously durable but not necessarily actually executed but is eventually executed. If the system crashes, the engine will still be able to actually execute the transaction (even if it crashed halfway)
 
-:::tip
-We believe you can now hopefully see how Skytable's workings are fundamentally different from traditional engines. If you have any questions, please reach out. We're here to help.
-:::
-
 ## Data model
 
 Just like SQL has `DATABASE`s, Skytable has `SPACE`s which are collections of what we call data containers like tables.
@@ -84,7 +80,7 @@ several different storage drivers, using ones appropriate for the task. We do no
 implement everything in house, engineering them piece by piece.
 
 :::info Features on track
-At this point, Skytable is primarily in-memory which means that while it uses disk storage for durability, most data is stored in-memory. **This is going to change in the near future as the team is working on building a custom log-based engine.** As you might understand, this is not an everyday task and as we incorporate new ideas it will take some time. But if you're seeing this in 2024, you can expect us to ship something by early 2025.
+At this point, Skytable is primarily in-memory which means that while it uses disk storage for durability, most data is stored in-memory. **This is going to change in the near future as the team is working on building a custom log-based engine.**
 :::
 
 DDL and DCL transactions use a log-based append-only driver while DML queries use a custom log-based append-only driver that is able to intelligently handle concurrent changes. The team will implement new and updated storage drivers from time to time but you do not have to worry about anything, due to our promise for backwards compatibility (see below).

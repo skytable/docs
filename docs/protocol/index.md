@@ -9,7 +9,7 @@ Skyhash is the protocol used for communication between Skytable clients (client 
 However, if a client driver is not available for your language then you might choose to implement a client driver yourself and while it might sound like a complicated task, we've worked hard to make it as easy for for you to do so. If you've worked with string processing, what you're going to encounter is very similar.
 
 :::tip Looking for error codes?
-Did the server return an error code and you're trying to figure out what happened? [**Jump to this page on error codes**](errors).
+[**Jump to this page on error codes**](errors).
 :::
 
 :::info New data types are constantly added
