@@ -15,13 +15,6 @@ Run this to start the command-line REPL:
 
 The REPL will then ask you for a password which you need to type in. This is the root password that you would have set during your installation, so if you don't remember it go ahead and check what you set during the installation step.
 
-:::tip
-Keep the root password safe! It's the admin access to your database and without it you won't be able to create or drop or alter
-or ... do anything administrative. But if you do happen to lose it, there's an easy way to reset the password (this however requires you to stop the database, which is also the case with many other databases, and that's primarily for security).
-
-You can read more in the [configuration](system/configuration) page.
-:::
-
 ## Using the REPL
 
 You will now see a welcome message and the REPL will prompt you to run something. Now is a good time to run `sysctl report status` which should just print out `(Okay)` in a cyan shade:
