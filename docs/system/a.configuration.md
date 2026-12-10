@@ -38,7 +38,7 @@ When an instance first boots the configuration module will:
 
 #### Multi endpoint deployments
 
-To use both TCP and TLS endpoints, for example where the TLS port serves clients over insecure channels while the TCP port serves clients in trusted channels you will need to use a multi-port setup. This is fairly straight forward:
+To use both TCP and TLS endpoints, for example where the TLS port serves clients over insecure channels (such as public networks) while the TCP port serves clients over trusted channels (such as private networks) you will need to use a multi-port setup. This is fairly straightforward:
 
 1. If using the configuration file, simply add the options for *both* the secure and insecure ports. This will end up looking like the configuration file example toward the bottom of this page.
 
