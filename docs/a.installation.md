@@ -84,7 +84,8 @@ docker run -p 2003:2003 \
     -e SKYDB_AUTH_ROOT_PASSWORD=yourpassword \
     -e SKYDB_AUTH_PLUGIN=pwd \
     -e SKYDB_SERVICE_WINDOW=300 \
-    -e SKYDB_AUTORECOVER_MODE=disabled
+    -e SKYDB_AUTORECOVER_MODE=disabled \
+    skytable/skytable:v0.8.5
 ```
 
 ### With persistence
