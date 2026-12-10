@@ -16,6 +16,7 @@ The configuration file is a simple YAML file. Use this as your configuration fil
 system:
   mode: prod
   rs_window: 300
+  autorecover: disabled
 
 auth:
   plugin: pwd
@@ -46,6 +47,7 @@ Here's an explanation of all the keys:
 - `system`:
   - `mode`: set to either `dev` / `prod` mode. `prod` mode will generally make some things stricters (such as background services)
   - `rs_window`: **This is a very important setting!** It is set to `300` by default and is called the "reliability service window" which ensures that if any changes are observed in `300` (or whatever value you set) seconds, then they reach the disk as soon as that time elapses. For example, in the default configuration the system checks for changes every 5 minutes and if there are any dataset changes, they are immediately synced. [Read more here](recovery#understanding-data-loss)
+  - `autorecover`: This is a potentially dangerous option and defaults to `disabled`. If data corruption is detected on startup, an attempt will be made to repair this based on the chosen repair level. You can [read more here](recovery).
 - `auth`:
   - `plugin`: this is the authentication plugin. we currently only have `pwd` that is a simple password based authentication system where the password is stored as an [`rcrypt` hash](https://github.com/ohsayan/rcrypt) on disk. More `plugin` options are set to be implemented for more advanced authentication, especially in enterprise settings
   - `root_pass`: this is the root account password. **It must have atleast 16 characters**
@@ -70,6 +72,7 @@ You can use the following command line arguments:
 | **System**    |                        |                                 |                                                                                |
 |               | `--service-window`     | `--service-window=300`          | Set the reliability service window (see above)                                 |
 |               | `--mode`               | `--mode=prod`                   | Set `dev` or `prod` mode                                                       |
+|               | `--autorecover`        | `--autorecover=disabled`        | Use `disabled` or `conservative` or `full`                                     |
 | **Auth**      |                        |                                 |                                                                                |
 |               | `--auth-plugin`        | `--auth-plugin=pwd`             | Sets the authentication plugin (see above)                                     |
 |               | `--auth-root-password` | `--auth-root-password=mypass`   | Sets the root account password (see above)                                     |
@@ -87,6 +90,7 @@ You can use the following environment variables:
 | ------------- | -------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------- |
 | **System**    |                            |                                                   |                                                                             |
 |               | `SKYDB_SERVICE_WINDOW`     | `SKYDB_SERVICE_WINDOW=300`                        | Sets the reliability service window (see above)                             |
+|               | `SKYDB_AUTORECOVER_MODE`   | `SKYDB_AUTORECOVER_MODE=disabled`                 | Use `disabled` or `conservative` or `full`                                  |
 | **Auth**      |                            |                                                   |                                                                             |
 |               | `SKYDB_AUTH_PLUGIN`        | `SKYDB_AUTH_PLUGIN=pwd`                           | Sets the authentication plugin                                              |
 |               | `SKYDB_AUTH_ROOT_PASSWORD` | `SKYDB_AUTH_ROOT_PASSWORD=mypass`                 | Sets the root account password                                              |

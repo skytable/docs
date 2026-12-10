@@ -22,11 +22,27 @@ skyd repair
 
 The recovery system will first create a full backup of the current data files in a subdirectory in the `backups/` directory. It will then go over each database file, try to detect any errors and make any approriate repairs.
 
+#### Repair modes
+
+The following repair modes are available:
+- `conservative`: this is the default repair mode. This mode is designed explicitly to be extremely cautious about making aggressive repairs. Generally this mode is able to repair the journal if the process was forcefully closed (by the OOM killer, for example). It will refuse to repair more severe cases.
+- `full`: this is the most aggressive repair mode. Generally this mode is able to repair almost any repair, but such repairs almost always result in data loss if there is a critical corruption.
+
+To use a specific repair mode run:
+
+```sh
+skyd repair --mode=<mode>
+```
+
 ### Important notes
 
-- The recovery system is *very conservative* and will attempt to restore the database to the most recent working state. Any remaining data is deemed unreliable and not loaded
+- The recovery system is *very conservative* and will attempt to restore the database to the most recent working state depending on the chosen repair strategy. Any remaining data is deemed unreliable and not loaded
 - Please ensure that you have sufficient disk space before attempting a repair
 - The earlier in the file the corruption happens, the greater the amount of data lost
+
+### Auto-recovery
+
+While disabled by default, if you choose to enable auto-repair on boot and a corruption is detected on boot, based on the chosen mode a repair is performed in real-time. Do note that we strongly recommend not using this option outside of development runs.
 
 ### Post recovery
 
