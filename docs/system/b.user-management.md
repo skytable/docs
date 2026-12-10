@@ -27,11 +27,8 @@ Root users have exclusive rights to use plus everything that standard users have
 
 #### Resetting the root password
 
-We strongly recommend that you keep the root password in someplace safe, but if you happen to lose it — just like many other
-databases, you will first need to stop the server to reset it. Once you have stopped the server, you will need to modify the root
-password that you set in your [configuration source](configuration) (such as CLI/ENV/configuration file). You will then
-need to restart the server. The server will issue a warning in the logs that the root password has changed but since that is
-what you intended, you can safely ignore it.
+It is strongly recommended for you to keep the root password stored in a safe place because in order to reset it you will need to stop the database instance. Once you've terminated the database instance, use your chosen mode of configuration (CLI/env/configuration file) and set the appropriate root password option. Once you do this start the database server again and the root password will be updated.
+If the change is successful, a warning is issued but you can safely ignore this.
 
 ### Standard users
 

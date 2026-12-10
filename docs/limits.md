@@ -22,14 +22,6 @@ Skytable's limitations primarily come from a bunch of concerns:
   models which were used as *caching tables* as in they didn't persist data across restarts. The `volatile` feature has been
   temporarily removed because we're working on integrating it with the new storage engine.
 
-:::tip Nested collections will get an upgrade
-We understand that collections are fundamental to the complexity of today's data and hence we're working on this! The only reason our team spends so much time *perfecting* features is because it has match our design philosophy.
-
-> You can have 100 fancy but slow features, or 10 powerful and performant features.
-
-If it scales, we ship it. **We're on it!**
-:::
-
 ## Soft limitations
 
 Following Skytable's design philosophy that closely encompasses NoSQL systems, the following soft limitations are set:

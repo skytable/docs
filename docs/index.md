@@ -5,7 +5,7 @@ sidebar_label: Home
 slug: /
 ---
 
-Welcome to Skytable's documentation! Skytable is a free and open-source modern NoSQL database that builds on the foundations of performance, scalability, powerful querying and a robust type system. Skytable can be deployed on multiple platforms as just a single binary file with no special system dependencies. You can either follow the guide below to learn Skytable in depth or jump to any sections that you need for reference.
+Welcome to Skytable's documentation site. Skytable is a free and open-source modern NoSQL database that builds on the foundations of performance, scalability, powerful querying and a robust type system. Skytable can be deployed on multiple platforms as just a single binary file with no special system dependencies. You can either follow the guide below to learn Skytable in depth or jump to any sections that you need for reference.
 
 ## Guide
 
@@ -34,7 +34,7 @@ To develop using Skytable and maintain your deployment you will want to learn ab
 
 ## Client drivers
 
-Looking to integrate Skytable in your application? Great! [Find a driver for your language/framework here](libraries).
+Looking to integrate Skytable in your application? [Find a driver for your language/framework here](libraries).
 
 ## Errors
 
@@ -42,12 +42,11 @@ Hit an error? Check out the [error code index](protocol/errors). If you need fur
 
 ## Getting help
 
-We have a collection of resources [on this page](resources/useful-links). If you need in help in real-time, we recommend that you join our [Discord Community](https://discord.gg/QptWFdx) where you can get help directly from the developers and our community members.
-Most queries are usually answered there in a few hours!
+We have a collection of resources [on this page](resources/useful-links). If you need in help in real-time, we recommend that you join our [Discord Community](https://discord.gg/QptWFdx) where you can get help directly from the developers and our community members. Queries are usually answered in a few hours.
 
 ## Contributing
 
-If you find any typos, mistakes or any other scope of improvement - please don't hesitate to bring it up [here](https://github.com/skytable/docs/issues). Thank you ❤️!
+If you find any typos, mistakes or any other scope of improvement - please don't hesitate to bring it up [here](https://github.com/skytable/docs/issues). Thank you.
 
 ## License
 

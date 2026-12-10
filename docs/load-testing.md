@@ -53,6 +53,4 @@ How to run:
 sky-bench --workload 'uniform_std_v1'
 ```
 
-:::tip
-Now go ahead and run your own benchmarks to see the performance of Skytable for yourself. We know you'll love it 🚀
-:::
+Happy benchmarking.
