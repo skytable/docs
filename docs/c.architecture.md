@@ -14,8 +14,7 @@ And all of that, without you having to be an expert, and with the least maintena
 
 ## Fundamental differences from relational systems
 
-BlueQL kind of looks and feels like using SQL with a relational database but that doesn't make Skytable's internals the same, with the most important
-distinction being the fact that Skytable has a NoSQL engine! But Skytable's evaluation and execution of queries is fundamentally different from SQL
+BlueQL kind of looks and feels like using SQL with a relational database but that doesn't make Skytable's internals the same, with the most important distinction being the fact that Skytable is a NoSQL engine. But Skytable's evaluation and execution of queries is fundamentally different from SQL
 counterparts and even NoSQL engines. Here are some key differences:
 
 - All DML queries are point queries and **not** range queries:
@@ -37,8 +36,7 @@ counterparts and even NoSQL engines. Here are some key differences:
 - The transactional engine powering DDL and DCL queries might often choose to demote a transaction to a virtual transaction which makes sure that the transaction is obviously durable but not necessarily actually executed but is eventually executed. If the system crashes, the engine will still be able to actually execute the transaction (even if it crashed halfway)
 
 :::tip
-We believe you can now hopefully see how Skytable's workings are fundamentally different from traditional engines. And, we know
-that you might have a lot of questions! If you do, please reach out. We're here to help.
+We believe you can now hopefully see how Skytable's workings are fundamentally different from traditional engines. If you have any questions, please reach out. We're here to help.
 :::
 
 ## Data model
@@ -93,11 +91,10 @@ DDL and DCL transactions use a log-based append-only driver while DML queries us
 
 ## Scalability
 
-Skytable is heavily multithreaded enabling incredible vertical scalability and you can witness it for yourself by running benchmarks (or looking at ones that we publish). Clustering and replication are on track to be released soon.
+Skytable is heavily multithreaded enabling incredible vertical scalability and you can witness it for yourself by running benchmarks (or looking at ones that we publish). Sharding ("clustering") and replication are on track to be released soon.
 
-:::info Implementations on track
-Clustering and replication are right on track and we're expecting to deliver them by early Q1'25. We'd also like to note that
-clustering is too important to ignore so you can be assured that we're hard at work on it.
+:::info
+Sharding ("clustering") will be released in Skytable 0.9 (ETA Q1'2027) and full replication will be released in Skytable 1.0.0 (ETA Q2'2027).
 :::
 
 Skytable will use atleast as many threads as the number of logical CPUs present on the host. At this moment it is not possible to limit multithreading because multithreading is a part of Skytable's design principles and every attempt is made to exploit available CPU cores to the fullest.

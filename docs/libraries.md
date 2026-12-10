@@ -16,7 +16,7 @@ The drivers that are officially maintained can be expected to be feature complet
 
 :::info More lanugages
 The team is always looking to support more languages and we wish we could ship more drivers. But due to limited
-resources we haven't been able to. If you're willing to write a driver (it's super easy to), jump into our chat!
+resources we haven't been able to. If you're willing to write a driver, we're here to guide you. Please use the community channels.
 :::
 
 ## Community powered
